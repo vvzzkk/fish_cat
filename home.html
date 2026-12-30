@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页（设计稿）</title>
+
+    <!-- 公共样式：基础样式、顶部工具栏、侧边栏 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/topbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+
+    <!-- 首页内容区布局样式（只用于 home.html；小游戏卡片外观在 css/style.css） -->
+    <link rel="stylesheet" href="css/home-layout.css">
+</head>
+
+<!-- data-page="home-draft" 表示这是首页草稿，侧边栏暂时不高亮“首页”。
+     以后正式把 home.html 当首页时：
+     1. 把 js/layout.js 里的 HOME_LINK 改成 "home.html"；
+     2. 把下面的 home-draft 改成 home。 -->
+<body data-page="home-draft">
+    <!-- 左侧边栏 + 右内容区：公共结构，保持不动即可 -->
+    <nav class="layout">
+        <aside class="sidebar" id="sidebar" data-layout="sidebar" aria-label="主导航">
+            <!-- 公共侧边栏由 js/layout.js 自动生成 -->
+        </aside>
+
+        <main class="main-content">
+            <header class="content-topbar" data-layout="topbar">
+                <!-- 公共顶部工具栏由 js/layout.js 自动生成 -->
+            </header>
+
+            <!-- ====================================================
+                 内容区：左约 5/8（介绍 + 小游戏），右约 3/8（轮播图 + 公告）
+                 样式写在 css/home-layout.css 和 css/style.css 里，下面直接改文字或结构即可。
+                 两大栏的间距、左右边缘留白和宽度比例，都在 css/home-layout.css 顶部的
+                 .page-body.home-content 变量里修改。
+                 ==================================================== -->
+            <div class="page-body home-content">
+                <div class="home-columns">
+
+                    <!-- ===== 左栏（3/5）：网站介绍 + 小游戏 ===== -->
+                    <div class="home-left">
+                        <section class="intro" aria-labelledby="intro-title">
+                            <div class="intro-header">
+                                
+                                <div>
+                                    <p class="intro-kicker">欧没得多</p>
+                                    <h1 class="intro-title" id="intro-title">欢迎来到乙代梦的小站</h1>
+                                </div>
+                            </div>
+
+                            <p class="intro-text">网站还有诸多功能未完善，希望能成为乙代梦自由交流的地方。</p>
+
+                            <ul class="intro-features">
+                                <li class="intro-feature">
+                                    <span class="feature-number" aria-hidden="true">01</span>
+                                    <div>
+                                        <h3>茶话会</h3>
+                                        <p>可以在这里安利吐槽作品，交流创作经验，如果不知道该发哪个分区的话，就发到闲聊吹水吧！</p>
+                                    </div>
+                                </li>
+                                <li class="intro-feature">
+                                    <span class="feature-number" aria-hidden="true">02</span>
+                                    <div>
+                                        <h3>作品区</h3>
+                                        <p>可以发布自己的作品，小说、插画、漫画、网页互动和企划活动，都可以在这里找到位置（画饼）</p>
+                                    </div>
+                                </li>
+                                <li class="intro-feature">
+                                    <span class="feature-number" aria-hidden="true">03</span>
+                                    <div>
+                                        <h3>游戏库</h3>
+                                        <p>帮助你发现乙女向/含女性向ml的游戏，你也可以留下评价给别人安利/避雷</p>
+                                    </div>
+                                </li>
+                            </ul>
+
+                        </section>
+
+                        <!-- 小游戏卡片：卡片外观来自 css/style.css 里的 .post-card，目前只有外观，点击功能以后可以在 script 里继续加 -->
+                        <section class="mini-games" aria-labelledby="mini-games-title">
+                            <!-- <h2 class="mini-games-title" id="mini-games-title">小游戏</h2> -->
+                            <div class="game-buttons">
+                                <!-- 每日签到：纯前端演示，不保存到后台/localStorage；刷新页面会回到初始状态。
+                                     顺序：绿色 circle-check → 点击后绿色 circle-fading-check 转一圈 → 灰色 circle-check-big -->
+                                <button class="post-card game-card sign-card" id="daily-sign-button" type="button">
+                                    <!-- 三个图标叠在同一位置，靠透明度和轻微缩放平滑切换 -->
+                                    <span class="sign-icon-stack" aria-hidden="true">
+                                        <!-- 1. 初始图标：绿色 circle-check -->
+                                        <svg class="sign-icon sign-icon--start" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <path d="m16 9-5.5 5.5L8 12"/>
+                                        </svg>
+                                        <!-- 2. 点击后切换成 circle-fading-check；只让 g.sign-ring 里的外圈虚线旋转，中间的勾不动 -->
+                                        <svg class="sign-icon sign-icon--spin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <g class="sign-ring">
+                                                <path d="M12 2a10 10 0 0 1 7.38 16.75"/>
+                                                <path d="M2.5 8.875a10 10 0 0 0-.5 3"/>
+                                                <path d="M2.83 16a10 10 0 0 0 2.43 3.4"/>
+                                                <path d="M4.636 5.235a10 10 0 0 1 .891-.857"/>
+                                                <path d="M8.644 21.42a10 10 0 0 0 7.631-.38"/>
+                                            </g>
+                                            <path d="m16 9-5.5 5.5L8 12"/>
+                                        </svg>
+                                        <!-- 3. 转完后显示的最终图标 circle-check-big，会变成灰色 -->
+                                        <svg class="sign-icon sign-icon--done" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21.801 10A10 10 0 1 1 17 3.335"/>
+                                            <path d="m9 11 3 3L22 4"/>
+                                        </svg>
+                                    </span>
+                                    <span class="sign-label" aria-live="polite">每日签到</span>
+                                </button>
+                                <button class="post-card game-card" type="button">
+                                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></svg>
+                                    <span>随机游戏</span>
+                                </button>
+                                <button class="post-card game-card" type="button">
+                                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+                                    <span>每日一题</span>
+                                </button>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- ===== 右栏（2/5）：上面轮播图，下面公告 ===== -->
+                    <div class="home-right">
+
+                        <!-- 轮播图固定 6 张图片，对应 6 个小圆点：
+                             换图片改下面 img 的 src；自动切换时间在下面 script 的 5000 改 -->
+                        <div class="carousel" data-carousel aria-label="图片轮播">
+                            <img class="carousel-slide is-active" src="images/CG_342_2.png" alt="轮播图片 1">
+                            <img class="carousel-slide" src="images/CG_342.png" alt="轮播图片 2" aria-hidden="true">
+                            <img class="carousel-slide" src="images/CG_345.png" alt="轮播图片 3" aria-hidden="true">
+                            <img class="carousel-slide" src="images/CG_103.png" alt="轮播图片 4" aria-hidden="true">
+                            <img class="carousel-slide" src="images/CG_114.png" alt="轮播图片 5" aria-hidden="true">
+                            <img class="carousel-slide" src="images/CG_130.png" alt="轮播图片 6" aria-hidden="true">
+
+                            <button class="carousel-button carousel-prev" type="button" aria-label="上一张">‹</button>
+                            <button class="carousel-button carousel-next" type="button" aria-label="下一张">›</button>
+
+                            <!-- 固定 6 个小圆点，和上面 6 张图片一一对应 -->
+                            <div class="carousel-dots" aria-label="选择轮播图片">
+                                <button class="carousel-dot is-active" type="button" aria-label="第 1 张图片"></button>
+                                <button class="carousel-dot" type="button" aria-label="第 2 张图片"></button>
+                                <button class="carousel-dot" type="button" aria-label="第 3 张图片"></button>
+                                <button class="carousel-dot" type="button" aria-label="第 4 张图片"></button>
+                                <button class="carousel-dot" type="button" aria-label="第 5 张图片"></button>
+                                <button class="carousel-dot" type="button" aria-label="第 6 张图片"></button>
+                            </div>
+                        </div>
+
+                        <!-- 公告：改公告文字就修改下面的 <li>；新增公告时复制一整个 <li> 再改内容 -->
+                        <section class="notice-board" aria-labelledby="notice-title">
+                            <h2 id="notice-title">公告</h2>
+                            <ul class="notice-list">
+                                <li>
+                                    <time datetime="2026-12-30">2026.12.30</time>
+                                    <h3>欢迎来到乙代梦的小站</h3>
+                                    <p>这里会记录站点的更新和活动安排。</p>
+                                </li>
+                                <li>
+                                    <time datetime="2026-12-30">2026.12.30</time>
+                                    <h3>首页正在慢慢搭建中</h3>
+                                    <p>先把分区搭好，之后会继续补充小游戏、轮播图和更多内容。</p>
+                                </li>
+                            </ul>
+                        </section>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+    </nav>
+
+    <!-- 轮播图交互：固定 6 张图片 + 6 个小圆点 + 左右按钮 + 自动播放
+         想改自动切换时间，改 startAutoPlay 里的 5000（单位毫秒，5000 = 5 秒） -->
+    <script>
+        (function () {
+            const carousel = document.querySelector('[data-carousel]');
+            if (!carousel) return;
+
+            const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+            const dots = Array.from(carousel.querySelectorAll('.carousel-dot'));
+            let current = 0;
+            let timer = null;
+
+            // 显示第 index 张图：给当前图片/圆点加 is-active，其余移除
+            function showSlide(index) {
+                current = (index + slides.length) % slides.length;
+
+                slides.forEach(function (slide, i) {
+                    const active = i === current;
+                    slide.classList.toggle('is-active', active);
+                    slide.setAttribute('aria-hidden', String(!active));
+                });
+
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle('is-active', i === current);
+                });
+            }
+
+            function startAutoPlay() {
+                window.clearInterval(timer);
+                timer = window.setInterval(function () {
+                    showSlide(current + 1);
+                }, 5000);
+            }
+
+            function stopAutoPlay() {
+                window.clearInterval(timer);
+            }
+
+            // 左右按钮：切图后重新计时
+            carousel.querySelector('.carousel-prev').addEventListener('click', function () {
+                showSlide(current - 1);
+                startAutoPlay();
+            });
+            carousel.querySelector('.carousel-next').addEventListener('click', function () {
+                showSlide(current + 1);
+                startAutoPlay();
+            });
+
+            // 小圆点：点哪个就显示哪张
+            dots.forEach(function (dot, i) {
+                dot.addEventListener('click', function () {
+                    showSlide(i);
+                    startAutoPlay();
+                });
+            });
+
+            // 鼠标放在轮播图上时暂停自动播放，移开后继续
+            carousel.addEventListener('mouseenter', stopAutoPlay);
+            carousel.addEventListener('mouseleave', startAutoPlay);
+
+            showSlide(0);
+            startAutoPlay();
+        }());
+    </script>
+
+    <!-- 每日签到交互（纯前端效果，刷新页面会重置）：
+         1. 初始显示绿色 circle-check
+         2. 点击后加 .is-signing：切到绿色 circle-fading-check，外圈虚线转一圈
+         3. 动画结束 animationend 后加 .is-signed：淡入淡出切换到灰色 circle-check-big
+         动画时间和颜色在 css/style.css 的 .sign-card 里修改 -->
+    <script>
+        (function () {
+            const signButton = document.getElementById('daily-sign-button');
+            if (!signButton) return;
+
+            const signLabel = signButton.querySelector('.sign-label');
+            const signRing = signButton.querySelector('.sign-ring');
+
+            // 切换到“今天已经签过到”的灰色状态
+            function showSignedState() {
+                signButton.classList.remove('is-signing');
+                signButton.classList.add('is-signed');
+                signButton.disabled = true;
+                signLabel.textContent = '今日已签到';
+            }
+
+            signButton.addEventListener('click', function () {
+                if (signButton.classList.contains('is-signed') ||
+                    signButton.classList.contains('is-signing')) {
+                    return;
+                }
+
+                // 开始旋转；按钮先禁用，避免旋转过程中重复点击
+                signButton.classList.add('is-signing');
+                signButton.disabled = true;
+
+                // 等外圈动画转完一圈，再切换成最终图标和灰色
+                signRing.addEventListener('animationend', showSignedState, { once: true });
+            });
+        }());
+    </script>
+
+    <!-- 先加载公共布局，再加载侧边栏交互 -->
+    <script src="js/layout.js"></script>
+    <script src="js/sidebar.js"></script>
+</body>
+</html>

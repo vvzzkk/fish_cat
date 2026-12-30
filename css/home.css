@@ -1,0 +1,684 @@
+/* ============================================================
+   首页 · Notion 风格大卡片布局（本次新增）
+   说明：
+   - 本文件只作用于 index.html，不修改 style.css 里原有的
+     .card / .post-card / .gallery-card 调试卡片样式。
+   - 公告卡的 HTML 在 index.html 的 .home-notice-list 中，
+     里面附有“复制即可新增公告”的注释模板。
+   目录：
+     1. 页面外壳与标题
+     2. 通用大卡片
+     3. 网站介绍卡片
+     4. 公告栏卡片
+     5. 分区入口卡片
+     6. 响应式与减少动态效果
+   ============================================================ */
+
+/* ==========================================
+   1. 页面外壳与标题
+   ========================================== */
+.home-page {
+    padding: 104px clamp(24px, 4.2vw, 56px) 60px;
+    box-sizing: border-box;
+    background-color: #fbfbfa;
+    color: #37352f;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.home-page *,
+.home-page *::before,
+.home-page *::after {
+    box-sizing: border-box;
+}
+
+.home-shell {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.home-hero {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    max-width: 900px;
+    margin: 0 0 36px;
+}
+
+.home-hero-icon {
+    flex: 0 0 64px;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border: 1px solid #eae9e6;
+    border-radius: 18px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 15, 15, 0.03),
+        0 8px 20px rgba(15, 15, 15, 0.04);
+    color: #37352f;
+}
+
+.home-hero-icon svg {
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    color: inherit;
+    stroke-width: 1.6;
+}
+
+.home-eyebrow {
+    margin: 4px 0 8px;
+    color: #9b9a97;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.home-title {
+    margin: 0;
+    color: #37352f;
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.home-lead {
+    max-width: 700px;
+    margin: 14px 0 0;
+    color: #787774;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* 12 列网格：介绍 7 列 + 公告 5 列；下方三个分区各占 4 列 */
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+/* ==========================================
+   2. 通用大卡片
+   ========================================== */
+.home-card {
+    position: relative;
+    background-color: #ffffff;
+    border: 1px solid #eae9e6;
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(15, 15, 15, 0.025),
+        0 10px 30px rgba(15, 15, 15, 0.035);
+}
+
+/* 卡片顶部：小图标 + 英文眉题 + 中文标题 */
+.home-card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.home-card-icon {
+    flex: 0 0 48px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background-color: #f1f1ef;
+    color: #37352f;
+}
+
+.home-card-icon svg {
+    width: 25px;
+    height: 25px;
+    margin: 0;
+    color: inherit;
+    stroke-width: 1.7;
+}
+
+.home-kicker {
+    margin: 0 0 5px;
+    color: #9b9a97;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.home-card-top h2 {
+    margin: 0;
+    color: #37352f;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+}
+
+/* ==========================================
+   3. 网站介绍卡片
+   ========================================== */
+.home-intro-card {
+    grid-column: span 7;
+    display: flex;
+    flex-direction: column;
+    min-height: 430px;
+    padding: 30px;
+}
+
+.home-intro-text {
+    margin: 0 0 24px;
+    color: #5f5e5b;
+    font-size: 15.5px;
+    line-height: 1.85;
+}
+
+.home-intro-text strong {
+    color: #37352f;
+    font-weight: 600;
+}
+
+.home-intro-points {
+    display: grid;
+    gap: 16px;
+    margin: 0 0 24px;
+}
+
+.home-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.home-point-index {
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-top: 1px;
+    border-radius: 9px;
+    background-color: #f7f7f5;
+    color: #9b9a97;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.home-point h3 {
+    margin: 0 0 4px;
+    color: #37352f;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.home-point p {
+    margin: 0;
+    color: #787774;
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+
+/* 介绍卡底部的小提示块，类似 Notion 的 callout */
+.home-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: auto;
+    padding: 16px 18px;
+    border: 1px solid #efeeeb;
+    border-radius: 12px;
+    background-color: #f7f7f5;
+    color: #5f5e5b;
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+.home-callout-mark {
+    flex: none;
+    color: #b25e09;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.home-callout p {
+    margin: 0;
+}
+
+/* ==========================================
+   4. 公告栏卡片
+   新增公告时不需要改这里的样式：
+   直接在 index.html 里复制 .home-notice-item 即可。
+   ========================================== */
+.home-notice-card {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    min-height: 430px;
+    padding: 30px;
+    background-color: #fffdf9;
+    border-color: #eee7da;
+    box-shadow: 0 1px 2px rgba(70, 50, 15, 0.025),
+        0 10px 30px rgba(70, 50, 15, 0.035);
+}
+
+.home-card-icon--notice {
+    background-color: #fbf0da;
+    color: #b25e09;
+}
+
+.home-notice-count {
+    flex: none;
+    align-self: flex-start;
+    margin-left: auto;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background-color: #f7f1e5;
+    color: #8b6a38;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.home-notice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 326px;
+    margin: 0;
+    padding: 0 4px 0 0;
+    overflow-y: auto;
+    list-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: #ddd6c9 transparent;
+}
+
+.home-notice-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.home-notice-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background-color: #ddd6c9;
+}
+
+.home-notice-item {
+    padding: 15px 16px;
+    border: 1px solid #f0eadf;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.78);
+}
+
+.home-notice-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: #a19b90;
+    font-size: 11.5px;
+    line-height: 1;
+}
+
+.home-notice-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background-color: #f1f1ef;
+    color: #6f6e69;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.03em;
+}
+
+.home-notice-tag--pinned {
+    background-color: #fbf0da;
+    color: #9a5b0b;
+}
+
+.home-notice-title {
+    margin: 0 0 6px;
+    color: #37352f;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.home-notice-text {
+    margin: 0;
+    color: #787774;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.home-notice-foot {
+    margin: 14px 0 0;
+    color: #b3b1ad;
+    font-size: 11.5px;
+    line-height: 1.5;
+    text-align: right;
+}
+
+/* ==========================================
+   5. 分区入口卡片
+   整张卡片是一个 <a>：茶话会接入已有页面。
+   作品区、游戏库暂时没有独立页面，先用 #works / #games 占位。
+   ========================================== */
+.home-channel-card {
+    --channel-color: #37352f;
+    --channel-tint: #f1f1ef;
+
+    position: relative;
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    min-height: 372px;
+    padding: 28px;
+    overflow: hidden;
+    color: #37352f;
+    text-decoration: none;
+    transition: transform 280ms var(--sidebar-motion-ease),
+        border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.home-channel-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* 右上角淡淡的主题色圆形装饰，呼应卡片的图标底色 */
+.home-channel-card::before {
+    content: "";
+    position: absolute;
+    top: -78px;
+    right: -62px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background-color: var(--channel-tint);
+    opacity: 0.9;
+    transition: transform 380ms var(--sidebar-motion-ease);
+}
+
+.home-channel-card:hover {
+    transform: translateY(-4px);
+    border-color: #dedcd8;
+    box-shadow: 0 2px 4px rgba(15, 15, 15, 0.04),
+        0 20px 42px rgba(15, 15, 15, 0.08);
+}
+
+.home-channel-card:hover::before {
+    transform: scale(1.12) translate(-4px, 4px);
+}
+
+.home-channel-card:active {
+    transform: translateY(-1px);
+}
+
+.home-channel-card:focus-visible {
+    outline: 2px solid #2383e2;
+    outline-offset: 3px;
+}
+
+.home-channel-card--tea {
+    --channel-color: #0f7b6c;
+    --channel-tint: #eaf5f2;
+}
+
+.home-channel-card--works {
+    --channel-color: #b25e09;
+    --channel-tint: #fdf4e8;
+}
+
+.home-channel-card--games {
+    --channel-color: #6940a5;
+    --channel-tint: #f4effa;
+}
+
+.home-channel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.home-channel-icon {
+    flex: 0 0 52px;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background-color: var(--channel-tint);
+    color: var(--channel-color);
+}
+
+.home-channel-icon svg {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    color: inherit;
+    stroke-width: 1.7;
+}
+
+.home-channel-arrow {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #ecebe8;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.6);
+    color: #9b9a97;
+    transition: color 200ms ease, background-color 200ms ease,
+        border-color 200ms ease, transform 280ms var(--sidebar-motion-ease);
+}
+
+.home-channel-arrow svg {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    color: inherit;
+    stroke-width: 1.8;
+}
+
+.home-channel-card:hover .home-channel-arrow {
+    border-color: transparent;
+    background-color: var(--channel-tint);
+    color: var(--channel-color);
+    transform: translate(2px, -2px);
+}
+
+.home-channel-title {
+    margin: 0 0 10px;
+    color: #37352f;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+}
+
+.home-channel-desc {
+    margin: 0 0 22px;
+    color: #6f6e69;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.home-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 26px;
+}
+
+.home-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border: 1px solid #efeeeb;
+    border-radius: 7px;
+    background-color: #f7f7f5;
+    color: #6f6e69;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.home-channel-card:hover .home-chip {
+    border-color: #e5e3df;
+    background-color: #fbfbfa;
+}
+
+.home-channel-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    color: var(--channel-color);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.home-channel-cta::after {
+    content: "→";
+    transition: transform 220ms var(--sidebar-motion-ease);
+}
+
+.home-channel-card:hover .home-channel-cta::after {
+    transform: translateX(4px);
+}
+
+/* 页面底部的小字 */
+.home-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 28px;
+    padding: 0 2px;
+    color: #b3b1ad;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   6. 响应式与减少动态效果
+   ========================================== */
+@media (max-width: 1120px) {
+    .home-intro-card,
+    .home-notice-card {
+        grid-column: 1 / -1;
+        min-height: 0;
+    }
+
+    .home-notice-list {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 900px) {
+    .home-channel-card {
+        grid-column: 1 / -1;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .home-page {
+        padding: 92px 18px 44px;
+    }
+
+    .home-hero {
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .home-hero-icon {
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+    }
+
+    .home-hero-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .home-lead {
+        font-size: 15px;
+    }
+
+    .home-grid {
+        gap: 14px;
+    }
+
+    .home-intro-card,
+    .home-notice-card,
+    .home-channel-card {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .home-card-top {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .home-card-icon {
+        flex-basis: 44px;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+    }
+
+    .home-card-top h2 {
+        font-size: 21px;
+    }
+
+    .home-notice-count {
+        align-self: center;
+    }
+
+    .home-channel-head {
+        margin-bottom: 22px;
+    }
+
+    .home-channel-title {
+        font-size: 24px;
+    }
+
+    .home-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-channel-card,
+    .home-channel-card::before,
+    .home-channel-arrow,
+    .home-chip,
+    .home-channel-cta::after {
+        transition-duration: 0.01ms !important;
+    }
+
+    .home-channel-card:hover {
+        transform: none;
+    }
+}

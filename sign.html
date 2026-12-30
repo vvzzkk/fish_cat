@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录页</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/topbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <style>
+        /* 登录页背景：换图时改下面 url(...) 里的路径即可 */
+        body {
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.4)),
+                url(images/CG_342_2.png);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* 登录卡片在右侧内容区居中，顶部给工具栏留出空间 */
+        .page-body.sign-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 84px 24px 24px;
+            box-sizing: border-box;
+            background: transparent;
+        }
+    </style>
+</head>
+
+<body data-page="sign">
+    <!-- 左侧边栏 + 右内容区 -->
+    <nav class="layout">
+        <aside class="sidebar" id="sidebar" data-layout="sidebar" aria-label="主导航">
+            <!-- 公共侧边栏由 js/layout.js 自动生成 -->
+        </aside>
+
+        <main class="main-content">
+            <header class="content-topbar" data-layout="topbar">
+                <!-- 公共顶部工具栏由 js/layout.js 自动生成 -->
+            </header>
+
+            <!-- 登录表单：卡片样式来自 css/style.css 的 .card -->
+            <div class="page-body sign-page">
+                <div class="card">
+                    <h2>彼安汀摸了摸你的头(•ω•)つ</h2>
+                    <input type="text" id="Activation_Code" class="input" placeholder="请输入你的邀请码喵">
+                    <br>
+                    <!-- 后面可以在这里继续加输入框或提示文字 -->
+                    <button id="registerBtn" type="button">点击注册</button>
+                </div>
+            </div>
+        </main>
+    </nav>
+
+    <script>
+        // 点击注册后先跳回首页；以后把这里换成真正的验证逻辑
+        document.getElementById("registerBtn").addEventListener("click", function () {
+            window.location.href = "index.html";
+        });
+    </script>
+    <!-- 先加载公共布局，再加载侧边栏交互 -->
+    <script src="js/layout.js"></script>
+    <script src="js/sidebar.js"></script>
+</body>
+</html>

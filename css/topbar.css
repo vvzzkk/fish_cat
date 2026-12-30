@@ -1,0 +1,370 @@
+/* ==========================================
+   顶部工具栏（所有页面共用）
+   - 图标内容在 js/layout.js 里统一修改
+   - 位置、背景、圆角、间距在这里修改
+   ========================================== */
+.content-topbar {
+    position: fixed;            /* 关键：固定 */
+    top: 6px;
+    right: 30px;                /* 右侧留空 */
+    left: calc(var(--sidebar-width) + 16px);   /* 侧栏宽度 + 左边留空 16 */
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    /* 半透明模糊底：页面滚动时正文不会从顶栏图标下方透出来 */
+    background-color: rgba(251, 251, 250, 0.84);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-radius: 12px;
+    z-index: 10;
+    box-sizing: border-box;
+    /* 顶部搜索框：改这两个值就能调整展开宽度和动画快慢 */
+    --topbar-search-width: clamp(210px, 24vw, 320px);
+    --topbar-search-duration: 340ms;
+    /* 和侧边栏宽度使用同一套时长与缓动，展开/收起时顶栏不会错位 */
+    transition: left var(--sidebar-motion-duration) var(--sidebar-motion-ease);
+    
+}
+
+/* 左右两组通用的 flex 样式 */
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 右侧组：弹簧，把它推到最右 */
+.topbar-right {
+    margin-left: auto;
+}
+
+.topbar-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* 每个图标外面包了一层 li，这里让 li 不额外占宽 */
+.topbar-links > li {
+    display: flex;
+}
+
+/* 只作用于顶栏最外层的纯图标链接/按钮；
+   “发布”入口是文字按钮，不在这里覆盖，继续使用 style.css 的全局 button 样式 */
+.topbar-links > li > a,
+.topbar-links > li > button:not(.topbar-publish-toggle) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--sidebar-text, #37352f);
+    cursor: pointer;
+    transition: background-color 160ms ease;
+}
+
+.topbar-links > li > a:hover,
+.topbar-links > li > button:not(.topbar-publish-toggle):hover {
+    background-color: var(--sidebar-hover, rgba(55, 53, 47, 0.06));
+    color: var(--sidebar-text, #37352f);
+}
+
+.topbar-links > li > button:not(.topbar-publish-toggle):active {
+    transform: none;
+}
+
+.topbar-links > li > a > svg,
+.topbar-links > li > button:not(.topbar-publish-toggle) > svg,
+.topbar-links > li > .topbar-search-button > svg {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    display: block;
+    margin: 0;                 /* 清掉全局 svg 的默认下边距，图标才能正中对齐 */
+    color: inherit;
+    stroke-width: 1.8;
+}
+
+/* ==========================================
+   发布下拉菜单
+   - 顶部入口：.topbar-publish-toggle，使用全局 button 样式，内容是“图标 + 发布”
+   - 菜单选项：.publish-menu-item，是普通链接样式，不再使用 button
+   ========================================== */
+.topbar-publish {
+    position: relative;
+}
+
+/* 只给“发布”按钮补充图标+文字的排版；背景、文字色、内边距、圆角都来自全局 button */
+.topbar-publish-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.topbar-publish-toggle > svg {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    color: inherit;
+    stroke-width: 2;
+}
+
+/* 下拉提示小箭头：和“发布”文字挨得近一点，展开时旋转 180 度朝上 */
+.topbar-publish-toggle > .publish-chevron {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    transition: transform 200ms var(--sidebar-motion-ease);
+}
+
+.topbar-publish.is-open .topbar-publish-toggle > .publish-chevron {
+    transform: rotate(180deg);
+}
+
+.publish-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;                  /* 菜单项之间的上下间距，想更紧凑就改小 */
+    width: 240px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #e7e5e0;
+    border-radius: 14px;
+    background-color: #ffffff;
+    box-shadow: 0 12px 32px rgba(15, 15, 15, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top right;
+    transition: opacity 180ms ease, transform 220ms var(--sidebar-motion-ease),
+        visibility 0s linear 180ms;
+}
+
+.topbar-publish.is-open .publish-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition-delay: 0s;
+}
+
+/* 不可点击的小标题 */
+.publish-menu-title {
+    margin: 0;
+    padding: 2px 4px 0;
+    color: #9b9a97;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: default;
+    pointer-events: none;
+}
+
+.publish-menu-title:not(:first-child) {
+    margin-top: 2px;
+    padding-top: 7px;
+    border-top: 1px solid #f0efec;
+}
+
+/* 普通菜单项：图标 + 文字，悬停时浅灰底，不使用蓝色 button 样式 */
+.publish-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 6px 10px;          /* 菜单项上下 / 左右内边距 */
+    box-sizing: border-box;
+    border-radius: 8px;
+    color: #37352f;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.publish-menu-item:hover {
+    background-color: #f7f7f5;
+    color: #37352f;
+}
+
+.publish-menu-item:focus-visible {
+    outline: 2px solid #2383e2;
+    outline-offset: -2px;
+}
+
+.publish-menu-item svg {
+    flex: 0 0 19px;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    color: inherit;
+    stroke-width: 1.8;
+}
+
+/* ==========================================
+   顶部搜索：点击图标丝滑展开搜索框
+   - 纯 CSS 实现，不需要额外 JS
+   - 展开后：放大镜在框内左侧，中间是输入框，右侧是“搜索”按钮
+   - 搜索按钮使用 style.css 里的全局 button 样式
+   - 展开宽度：--topbar-search-width（上面 .content-topbar 里）
+   ========================================== */
+.topbar-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition: background-color 180ms ease, border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+/* 勾选后，整个搜索区域（图标 + 输入框 + 按钮）一起变成白色搜索框 */
+.topbar-search:has(.topbar-search-toggle:checked) {
+    padding-right: 4px;
+    border-color: #e6e4df;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 15, 15, 0.04);
+}
+
+/* 隐藏的小复选框：记录开/关状态，同时保留键盘可操作性 */
+.topbar-search-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 放大镜图标：同时充当展开后的搜索框左侧图标 */
+.topbar-search-button {
+    flex: 0 0 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: var(--sidebar-text, #37352f);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.topbar-search-button:hover {
+    background-color: var(--sidebar-hover, rgba(55, 53, 47, 0.06));
+    color: var(--sidebar-text, #37352f);
+}
+
+/* 键盘 Tab 选中隐藏复选框时，让放大镜显示焦点框 */
+.topbar-search-toggle:focus-visible + .topbar-search-button {
+    outline: 2px solid #2383e2;
+    outline-offset: 2px;
+}
+
+/* 放大镜的小动画：悬停轻微放大，展开时轻轻转一下再停住 */
+.topbar-search-button svg {
+    transition: transform 260ms var(--sidebar-motion-ease);
+}
+
+.topbar-search-button:hover svg {
+    transform: scale(1.08);
+}
+
+.topbar-search-toggle:checked + .topbar-search-button svg {
+    animation: topbar-search-pop 360ms var(--sidebar-motion-ease);
+    transform: rotate(-8deg);
+}
+
+@keyframes topbar-search-pop {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    55% {
+        transform: scale(0.86) rotate(-14deg);
+    }
+    100% {
+        transform: scale(1) rotate(-8deg);
+    }
+}
+
+/* 输入框 + 搜索按钮的外层：默认宽度为 0，勾选后展开 */
+.topbar-search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 0;
+    height: 40px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;          /* 收起后不参与 Tab 键切换，也不会被读屏读到 */
+    pointer-events: none;
+    box-sizing: border-box;
+    transition:
+        width var(--topbar-search-duration) var(--sidebar-motion-ease),
+        opacity 180ms ease,
+        visibility 0s linear var(--topbar-search-duration);
+}
+
+.topbar-search-toggle:checked ~ .topbar-search-box {
+    width: var(--topbar-search-width);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;       /* 展开时立刻可见；收起时等动画结束再隐藏 */
+}
+
+/* 搜索输入框：去掉浏览器默认边框，只保留外层搜索框的样式 */
+.topbar-search-input {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 0;
+    height: 36px;
+    margin: 0;
+    padding: 0 6px;
+    border: 0;
+    outline: none;
+    background-color: transparent;
+    color: var(--sidebar-text, #37352f);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.topbar-search-input::placeholder {
+    color: #9b9a97;
+}
+
+/* 只做排版适配；颜色、背景、圆角、内边距仍使用全局 button 样式 */
+.topbar-search-submit {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+/* 正文：顶部让出浮层高度，避免被挡 */
+.page-body {
+    padding: 60px 24px 24px;    /* 上 80 左右，给顶部栏留位 */
+    background: #ffffff5c;
+}
