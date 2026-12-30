@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>茶话会</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/topbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <!-- 茶话会页面专用样式：动态流、长帖子截断、发帖弹窗、独立帖子页 -->
+    <link rel="stylesheet" href="css/teatalk.css">
+</head>
+
+
+
+<body data-page="teatalk">
+    
+
+
+    <!-- 左侧边栏 + 右内容区 -->
+    <nav class="layout">
+        <!-- 左侧竖排导航栏 -->
+        <aside class="sidebar" id="sidebar" data-layout="sidebar" aria-label="主导航">
+            <!-- 公共侧边栏由 js/layout.js 自动生成，所有页面共用同一份内容 -->
+        </aside>
+
+    
+        <!-- 右侧区 -->
+        <main class="main-content">
+
+            <!-- 顶部工具栏 -->
+            <header class="content-topbar" data-layout="topbar">
+                <!-- 公共顶部工具栏由 js/layout.js 自动生成 -->
+            </header>
+            
+            <!-- 茶话会内容区：标题 + 动态流（发帖入口只在顶部“发布 → 发起话题”） -->
+            <div class="page-body tea-page">
+                <div class="tea-shell">
+                    <header class="tea-header">
+                        <div>
+                            <h1>茶话会</h1>
+                        </div>
+                    </header>
+
+                    <!-- 帖子列表由 js/teatalk.js 根据数据自动生成 -->
+                    <div id="post-feed" class="tea-feed" aria-live="polite"></div>
+                </div>
+            </div>
+        </main>
+    </nav>
+
+    <!-- 发帖面板：纯前端演示，只从顶部“发布 → 发起话题”打开 -->
+    <div class="tea-modal" id="compose-modal" hidden>
+        <div class="tea-modal-dialog tea-compose-panel" role="dialog" aria-modal="true"
+            aria-labelledby="compose-title">
+            <div class="tea-compose-head">
+                <h2 id="compose-title">发布帖子</h2>
+                <button type="button" data-close-compose>关闭</button>
+            </div>
+
+            <form id="compose-form" class="tea-compose-form">
+                <label for="post-title">
+                    标题
+                    <input id="post-title" name="title" type="text" maxlength="60"
+                        placeholder="给帖子起个标题" required>
+                </label>
+
+                <label for="post-category">
+                    分区
+                    <select id="post-category" name="category" required>
+                        <option value="吐槽黑泥">吐槽黑泥</option>
+                        <option value="吹水闲聊">吹水闲聊</option>
+                        <option value="游戏讨论">游戏讨论</option>
+                        <option value="书漫音声">书漫音声</option>
+                        <option value="长文解析">长文解析</option>
+                        <option value="创作相关">创作相关</option>
+                    </select>
+                </label>
+
+                <label for="post-content">
+                    正文
+                    <textarea id="post-content" name="content" rows="8"
+                        placeholder="写点什么..." required></textarea>
+                </label>
+
+                <label for="post-image">
+                    配图（可选）
+                    <input id="post-image" name="image" type="file" accept="image/*">
+                </label>
+                <img id="compose-image-preview" class="tea-compose-preview" alt="配图预览" hidden>
+
+                <p id="compose-message" class="tea-form-message" role="alert"></p>
+
+                <div class="tea-compose-actions">
+                    <button id="submit-post" type="submit">发布帖子</button>
+                    <button type="button" data-close-compose>取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 顺序很重要：先加载数据接口和卡片生成器，再加载茶话会列表脚本 -->
+    <script src="js/teatalk-data.js"></script>
+    <script src="js/teatalk-card.js"></script>
+    <script src="js/teatalk.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/sidebar.js"></script>
+
+    
+</body>
+</html>

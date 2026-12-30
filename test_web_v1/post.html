@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帖子 - 茶话会</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/topbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <!-- 和茶话会共用帖子样式 -->
+    <link rel="stylesheet" href="css/teatalk.css">
+</head>
+
+<body data-page="teatalk">
+    <!-- 公共侧边栏 + 内容区 -->
+    <nav class="layout">
+        <aside class="sidebar" id="sidebar" data-layout="sidebar" aria-label="主导航">
+            <!-- 公共侧边栏由 js/layout.js 自动生成 -->
+        </aside>
+
+        <main class="main-content">
+            <header class="content-topbar" data-layout="topbar">
+                <!-- 公共顶部工具栏由 js/layout.js 自动生成 -->
+            </header>
+
+            <!-- 独立帖子详情页：点击茶话会列表里的帖子会跳到这里 -->
+            <div class="page-body tea-page tea-post-page">
+                <div class="tea-shell">
+                    <a class="tea-back-link" href="teatalk.html">← 返回茶话会</a>
+                    <!-- 帖子内容由 js/post-detail.js 根据 ?id=帖子id 渲染 -->
+                    <div id="post-page-detail" aria-live="polite"></div>
+                </div>
+            </div>
+        </main>
+    </nav>
+
+    <!-- 顺序很重要：先有数据接口和卡片生成器，再运行详情页脚本 -->
+    <script src="js/teatalk-data.js"></script>
+    <script src="js/teatalk-card.js"></script>
+    <script src="js/post-detail.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/sidebar.js"></script>
+</body>
+</html>

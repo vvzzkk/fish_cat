@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js学习</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/topbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body data-page="learn-js">
+    <!-- 左侧边栏 + 右内容区 -->
+    <nav class="layout">
+        <aside class="sidebar" id="sidebar" data-layout="sidebar" aria-label="主导航">
+            <!-- 公共侧边栏由 js/layout.js 自动生成 -->
+        </aside>
+
+        <main class="main-content">
+            <header class="content-topbar" data-layout="topbar">
+                <!-- 公共顶部工具栏由 js/layout.js 自动生成 -->
+            </header>
+
+            <!-- 本页原来的小练习内容，保留不变 -->
+            <div class="page-body">
+                <h1>输入1~10</h1>
+                <input id="testnumber">
+                <button type="button" onclick="number_test()">提交</button>
+                <p id="c"></p>
+            </div>
+        </main>
+    </nav>
+
+    <script>
+        // 检查输入的数字是否在 1~10 之间
+        function number_test() {
+            var a = document.getElementById("testnumber").value;
+            var b;
+
+            if (isNaN(a) || a < 1 || a > 10) {
+                b = "错";
+            } else {
+                b = "对";
+            }
+
+            document.getElementById("c").innerHTML = b;
+        }
+    </script>
+    <!-- 先加载公共布局，再加载侧边栏交互 -->
+    <script src="js/layout.js"></script>
+    <script src="js/sidebar.js"></script>
+</body>
+</html>

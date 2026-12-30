@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/topbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <!-- 首页专用的 Notion 风格大卡片样式 -->
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body data-page="home">
+
+    <!-- 左侧边栏 + 右内容区 -->
+    <nav class="layout">
+        <!-- 左侧竖排导航栏 -->
+        <aside class="sidebar" id="sidebar" data-layout="sidebar" aria-label="主导航">
+            <!-- 公共侧边栏由 js/layout.js 自动生成，所有页面共用同一份内容 -->
+        </aside>
+
+    
+        <!-- 右侧区 -->
+        <main class="main-content">
+
+            <!-- 顶部工具栏 -->
+            <header class="content-topbar" data-layout="topbar">
+                <!-- 公共顶部工具栏由 js/layout.js 自动生成 -->
+            </header>
+            
+            <!-- 内容区：Notion 风格首页（本页专属样式在 css/home.css） -->
+            <div class="page-body home-page">
+                <div class="home-shell">
+
+
+                    <div class="home-grid">
+
+                        <!-- ① 网站介绍卡片（自定义 Notion 风格样式） -->
+                        <section class="home-card home-intro-card" aria-labelledby="home-intro-title">
+                            <div class="home-card-top">
+                                <span class="home-card-icon" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                                </span>
+                                <div>
+                                    <p class="home-kicker">ABOUT THIS SPACE</p>
+                                    <h2 id="home-intro-title">欢迎来到乙代梦的小站</h2>
+                                </div>
+                            </div>
+
+                            <p class="home-intro-text">这是一个乙代梦讨论、创作和发现游戏的小站。你可以在茶话会随口聊聊，在作品区发布自己的作品，也可以在游戏库留下玩过的游戏和推荐。</p>
+
+                            <div class="home-intro-points">
+                                <div class="home-point">
+                                    <span class="home-point-index" aria-hidden="true">01</span>
+                                    <div>
+                                        <h3>轻松交流</h3>
+                                        <p>不需要正式的话题，想到什么就聊什么，让想法先落在纸上。</p>
+                                    </div>
+                                </div>
+                                <div class="home-point">
+                                    <span class="home-point-index" aria-hidden="true">02</span>
+                                    <div>
+                                        <h3>展示作品</h3>
+                                        <p>小说、插画、漫画、网页互动和企划活动，都可以在这里找到位置。</p>
+                                    </div>
+                                </div>
+                                <div class="home-point">
+                                    <span class="home-point-index" aria-hidden="true">03</span>
+                                    <div>
+                                        <h3>收藏游戏</h3>
+                                        <p>把玩过的游戏和想推荐的清单慢慢攒起来，留给以后的自己。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 类似 Notion callout 的小提示块 -->
+                            <div class="home-callout">
+                                <span class="home-callout-mark" aria-hidden="true">✦</span>
+                                <p>不用赶路，慢慢逛。这里适合放下一段话、一张图，或者一个刚冒出来的想法。</p>
+                            </div>
+                        </section>
+
+                        <!-- ② 公告栏卡片
+                             【放公告的位置】：
+                             1. 修改下面已有的 <li class="home-notice-item"> 即可更新公告。
+                             2. 新增公告时，复制 </ul> 上方的注释模板，粘贴到列表里并替换标题、日期和正文。
+                             3. 卡片标题旁的“2 条”是按当前公告数量写的，增删后记得一起改。 -->
+                        <aside class="home-card home-notice-card" aria-labelledby="home-notice-title">
+                            <div class="home-card-top">
+                                <span class="home-card-icon home-card-icon--notice" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                                </span>
+                                <div>
+                                    <p class="home-kicker">NOTICE BOARD</p>
+                                    <h2 id="home-notice-title">公告栏</h2>
+                                </div>
+                                <span class="home-notice-count">2 条</span>
+                            </div>
+
+                            <ul class="home-notice-list">
+                                <!-- 置顶公告 -->
+                                <li class="home-notice-item">
+                                    <div class="home-notice-meta">
+                                        <span class="home-notice-tag home-notice-tag--pinned">置顶</span>
+                                        <time datetime="2026-12-30">2026.12.30</time>
+                                    </div>
+                                    <h3 class="home-notice-title">欢迎来到新的首页</h3>
+                                    <p class="home-notice-text">首页换成了更清爽的 Notion 风格大卡片，把网站介绍、公告和分区入口放在了一起。</p>
+                                </li>
+
+                                <!-- 普通公告 -->
+                                <li class="home-notice-item">
+                                    <div class="home-notice-meta">
+                                        <span class="home-notice-tag">更新</span>
+                                        <time datetime="2026-12-30">2026.12.30</time>
+                                    </div>
+                                    <h3 class="home-notice-title">侧边栏支持二级菜单了</h3>
+                                    <p class="home-notice-text">茶话会和作品区可以展开子分区，游戏库保持简洁入口，点击 Logo 随时回到首页。</p>
+                                </li>
+                                <li class="home-notice-item">
+                                    <div class="home-notice-meta">
+                                        <span class="home-notice-tag">公告</span>
+                                        <time datetime="2026-01-01">2026.01.01</time>
+                                    </div>
+                                    <h3 class="home-notice-title">测试一下</h3>
+                                    <p class="home-notice-text">感觉ui不好看，，，还是自己写</p>
+                                </li>
+                                <!--
+                                ===== 新增公告模板：复制下面这段，粘贴到 </ul> 之前 =====
+                                <li class="home-notice-item">
+                                    <div class="home-notice-meta">
+                                        <span class="home-notice-tag">公告</span>
+                                        <time datetime="2026-01-01">2026.01.01</time>
+                                    </div>
+                                    <h3 class="home-notice-title">在这里写公告标题</h3>
+                                    <p class="home-notice-text">在这里写公告正文。</p>
+                                </li>
+                                -->
+                            </ul>
+                            <p class="home-notice-foot">把想说的话，放在这里就好。</p>
+                        </aside>
+
+                        <!-- ③ 分区入口卡片
+                             茶话会已经接入 teatalk.html；
+                             作品区、游戏库还没有独立页面，先分别用 #works / #games 占位。 -->
+
+                        <!-- 茶话会入口 -->
+                        <a class="home-card home-channel-card home-channel-card--tea" href="teatalk.html">
+                            <div class="home-channel-head">
+                                <span class="home-channel-icon" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>
+                                </span>
+                                <span class="home-channel-arrow" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </span>
+                            </div>
+                            <p class="home-kicker">CHANNEL 01</p>
+                            <h2 class="home-channel-title">茶话会</h2>
+                            <p class="home-channel-desc">随意聊聊近况、爱好和灵感，也欢迎把正在想的事情放在这里。</p>
+                            <div class="home-chip-row" aria-label="茶话会分区">
+                                <span class="home-chip">吐槽黑泥</span>
+                                <span class="home-chip">吹水闲聊</span>
+                                <span class="home-chip">游戏讨论</span>
+                                <span class="home-chip">书漫音声</span>
+                                <span class="home-chip">长文解析</span>
+                                <span class="home-chip">创作相关</span>
+                            </div>
+                            <span class="home-channel-cta">进入茶话会</span>
+                        </a>
+
+                        <!-- 作品区入口（页面暂未建立，先用 #works 占位） -->
+                        <a class="home-card home-channel-card home-channel-card--works" id="works" href="#works">
+                            <div class="home-channel-head">
+                                <span class="home-channel-icon" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></svg>
+                                </span>
+                                <span class="home-channel-arrow" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </span>
+                            </div>
+                            <p class="home-kicker">CHANNEL 02</p>
+                            <h2 class="home-channel-title">作品区</h2>
+                            <p class="home-channel-desc">收集小说、插画、漫画、网页互动和企划活动，把喜欢的东西慢慢归档。</p>
+                            <div class="home-chip-row" aria-label="作品区分区">
+                                <span class="home-chip">关注推荐</span>
+                                <span class="home-chip">IP分区</span>
+                                <span class="home-chip">小说文章</span>
+                                <span class="home-chip">插画漫画</span>
+                                <span class="home-chip">网页互动</span>
+                                <span class="home-chip">企划活动</span>
+                            </div>
+                            <span class="home-channel-cta">查看作品区</span>
+                        </a>
+
+                        <!-- 游戏库入口（页面暂未建立，先用 #games 占位） -->
+                        <a class="home-card home-channel-card home-channel-card--games" id="games" href="#games">
+                            <div class="home-channel-head">
+                                <span class="home-channel-icon" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></svg>
+                                </span>
+                                <span class="home-channel-arrow" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </span>
+                            </div>
+                            <p class="home-kicker">CHANNEL 03</p>
+                            <h2 class="home-channel-title">游戏库</h2>
+                            <p class="home-channel-desc">收藏玩过的游戏，写下推荐和吐槽，留给未来的自己一份轻轻松松的游玩清单。</p>
+                            <span class="home-channel-cta">进入游戏库</span>
+                        </a>
+
+                    </div>
+
+                    <footer class="home-footer">
+                        <span>首页 · Home</span>
+                        <span>愿你有聊得来的朋友，也有想完成的作品。</span>
+                    </footer>
+                </div>
+            </div>
+        </main>
+    </nav>
+
+    <script src="js/layout.js"></script>
+    <script src="js/sidebar.js"></script>
+</body>
+</html>

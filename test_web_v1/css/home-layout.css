@@ -1,0 +1,325 @@
+/* ==========================================================
+   home.html 内容区样式（只作用在本页，不影响其它页面）
+   ========================================================== */
+
+/* 整个内容区：顶部留出工具栏的位置
+   常用微调都在下面这 4 个变量里改：
+   --home-edge-space：内容区离网页左右边缘的留白（桌面端当前约 40px~88px 自适应）
+   --home-column-gap：左侧大栏和右侧大栏之间的间距（当前约 44px~84px 自适应）
+   --home-left-size / --home-right-size：左右两栏的宽度比例
+   例如把左边 5fr、右边 3fr 改成 5fr、2.6fr，右栏就会更窄一些。 */
+.page-body.home-content {
+    --home-edge-space: clamp(40px, 5vw, 88px);
+    --home-column-gap: clamp(44px, 5vw, 84px);
+    --home-left-size: 5fr;
+    --home-right-size: 3fr;
+
+    padding: 88px var(--home-edge-space) 48px;
+    background-color: #ffffff;
+    color: #37352f;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+/* 左右两栏：目前左边 5fr、右边 3fr，约等于左 62.5% / 右 37.5%
+   之前右边 2/5（40%）看着偏大，所以现在把右栏收窄了一点。
+   栏间距使用上面的 --home-column-gap；窄屏上下排列时的间距是 row-gap。 */
+.home-columns {
+    display: grid;
+    grid-template-columns: minmax(0, var(--home-left-size)) minmax(0, var(--home-right-size));
+    column-gap: var(--home-column-gap);
+    row-gap: 32px;
+    align-items: start;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* ---------- 左栏：网站介绍 + 小游戏 ---------- */
+.home-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.intro-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.intro-icon {
+    flex: 0 0 48px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: #f4f4f2;
+    color: #37352f;
+}
+
+.intro-icon svg {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    color: inherit;
+    stroke-width: 1.7;
+}
+
+.intro-kicker {
+    margin: 0 0 4px;
+    color: #9b9a97;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.intro-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.intro-text {
+    margin: 0 0 22px;
+    color: #5f5e5b;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.intro-features {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+}
+
+.intro-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.feature-number {
+    flex: 0 0 28px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background-color: #f7f7f5;
+    color: #9b9a97;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.intro-feature h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.intro-feature p {
+    margin: 0;
+    color: #787774;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.intro-quote {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background-color: #f7f7f5;
+    color: #5f5e5b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.intro-quote span {
+    flex: none;
+    color: #b25e09;
+}
+
+.intro-quote p {
+    margin: 0;
+}
+
+/* 小游戏区域：四周留白交给 .mini-games，卡片之间的间距交给 grid gap */
+.mini-games {
+    padding: 6px;
+}
+
+.game-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* ---------- 右栏：轮播图 + 公告 ---------- */
+.home-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+/* 轮播图片区域 */
+.carousel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #f1f1ef;
+}
+
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 500ms ease;
+}
+
+.carousel-slide.is-active {
+    opacity: 1;
+}
+
+.carousel-button {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.82);
+    color: #37352f;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background-color 180ms ease;
+}
+
+.carousel-button:hover {
+    background-color: #ffffff;
+    color: #37352f;
+}
+
+.carousel-button:active {
+    transform: translateY(-50%);
+}
+
+.carousel-prev {
+    left: 10px;
+}
+
+.carousel-next {
+    right: 10px;
+}
+
+.carousel-dots {
+    position: absolute;
+    right: 0;
+    bottom: 10px;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: width 220ms ease, background-color 220ms ease;
+}
+
+.carousel-dot:hover,
+.carousel-dot.is-active {
+    background-color: #ffffff;
+}
+
+.carousel-dot.is-active {
+    width: 20px;
+}
+
+/* 公告区域 */
+.notice-board {
+    padding: 20px;
+    border: 1px solid #e7e5e0;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.notice-board h2 {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ecebe8;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.notice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.notice-list time {
+    color: #9b9a97;
+    font-size: 12px;
+}
+
+.notice-list h3 {
+    margin: 4px 0 5px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.notice-list p {
+    margin: 0;
+    color: #6f6e69;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* 窄屏时改成上下排列，避免两栏太挤 */
+@media (max-width: 900px) {
+    .home-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-body.home-content {
+        padding: 80px 18px 32px;
+    }
+
+    .game-buttons {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,305 @@
+/* ==========================================================
+   全站基础样式（所有页面共用）
+   包含：body 字体 / 输入框 .input / 旧卡片 / button / svg 默认设置。
+   小提示：侧边栏、顶栏和首页卡片都有各自的样式文件，会覆盖这里的默认值。
+   ========================================================== */
+body{
+       
+    /* background-color: #f0f2f5; */
+    /* 字体 */
+    font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", serif;
+    
+    margin: 0;
+}
+
+/* ===== 输入框 ===== */
+.input{
+    /* 边框 */
+    border: 1px solid #ccc;
+    /* 内边距*/
+    padding: 10px 12px;
+    /* 圆角半径 */
+    border-radius: 10px;
+    text-align: left;
+    margin-top: 10px;
+    margin-bottom: 25px; /* 加这句，和下面拉开距离 */
+    /* text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); */
+}
+/* ==========================================
+   卡片样式
+   ========================================== */
+/* 基础：共性 + 尺寸变量 */
+/* 基础：所有卡片共有
+    宽度受控、高度随内容自动撑开
+ */
+.card {
+    --card-width: 380px;
+    --card-height: auto;   /* 新增：高度变量，默认 auto */
+    --card-padding: 25px;
+    --card-radius: 10px;
+
+    width: 100%;
+    max-width: var(--card-width);
+    height: var(--card-height);   /* 加了 height 控制 */
+    padding: var(--card-padding);
+    border-radius: var(--card-radius);
+    border: 1px solid #f1f0ef;
+    box-shadow: 0 0 1px rgba(0, 0, 0, .1);
+    cursor: pointer;
+    text-align: center;
+    box-sizing: border-box;       /* 重要：防 padding 撑破宽高 */
+}
+
+/* ===================== 动态卡片 ===================== */
+/* 要限制一下卡片大小 */
+.post-card{
+    background-color: white;
+    width: 380px;
+    /* height: 400px; */
+     /* 卡片内容距离卡片边缘四边的距离都是 25 像素
+        防止内容贴边，留出呼吸感。 */
+    padding: 25px;
+    /* 四个角的圆角半径 15 像素，让卡片看起来圆润柔和。 */
+    border-radius: 10px;
+
+    /* 新增：1像素实线，颜色选极浅的暖灰 */
+    border: 1px solid #f1f0ef;
+    box-shadow: 0 0px 1px rgba(0, 0, 0, 0.1);
+    /* 卡片投影：
+       - 0：水平偏移 0
+       - 4px：垂直向下偏移 4 像素
+       - 15px：模糊半径 15 像素
+       - rgba(0,0,0,0.1)：纯黑但只有 10% 不透明度，形成很轻的浮起感。
+       这种轻阴影就是 Notion/现代卡片风的关键。 */
+    text-align: center;
+}
+
+/* 悬停状态 */
+.post-card:hover {
+    /* 向上浮起 4px */ 
+    /* /* transform: translateY(-4px);          */
+    /* 阴影加深、扩散，制造浮起感 */
+    box-shadow: 0 0px 5px rgba(0, 0, 0, 0.1); 
+    /* 边框稍微变深一点 */ 
+    /*  border-color: #d0ccc7;                */
+}
+
+/* ===================== 首页小游戏卡片 ===================== */
+/* home.html 里三个小游戏写成 class="post-card game-card"：
+   - .post-card 负责原来的卡片外观：白底、圆角、边框、阴影、25px 内边距
+   - .game-card 只补充按钮需要的重置样式和自适应宽度
+   常用微调（下面 5 个变量）：
+   --game-icon-size：图标大小
+   --game-icon-gap：图标和文字之间的距离
+   --game-card-height：卡片最矮高度
+   --game-card-padding：卡片上下 / 左右内边距
+   --game-card-max-width：卡片最大宽度（觉得太大可以改小，例如 200px）
+   卡片之间的间距在 css/home-layout.css 的 .game-buttons（gap）里修改 */
+.game-buttons .game-card {
+    --game-icon-size: 22px;
+    --game-icon-gap: 10px;
+    --game-card-height: 64px;
+    --game-card-padding: 14px 22px;
+    --game-card-max-width: 240px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--game-icon-gap);   /* 只控制图标和文字的间距 */
+    width: 100%;                  /* 覆盖 .post-card 固定的 380px，自动适应三列 */
+    max-width: var(--game-card-max-width);
+    min-height: var(--game-card-height);
+    margin: 0;
+    padding: var(--game-card-padding);
+    box-sizing: border-box;
+    color: #37352f;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    justify-self: center;         /* 卡片不超过最大宽度时，放在自己的格子里居中 */
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-buttons .game-card svg {
+    flex: 0 0 var(--game-icon-size);
+    width: var(--game-icon-size);
+    height: var(--game-icon-size);
+    margin: 0;                   /* 关键：清掉全局 svg 的左右 auto 和底部 12px 外边距 */
+    color: inherit;
+}
+
+.game-buttons .game-card:hover {
+    background-color: #ffffff;    /* 覆盖全局 button:hover 的蓝色 */
+    color: #37352f;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.game-buttons .game-card:active {
+    transform: none;
+}
+
+/* ===================== 每日签到卡片 ===================== */
+/* 只影响 home.html 里带 .sign-card 的签到按钮：
+   1. 一开始：绿色 circle-check
+   2. 点击后：绿色 circle-fading-check，外圈虚线转一圈（里面的勾保持不动）
+   3. 转完后：灰色 circle-check-big，文字变成“今日已签到”
+   三个图标叠在同一个位置，用透明度和轻微缩放平滑切换，不会突然跳变。
+   常用微调：
+   --sign-color：签到前的绿色
+   --sign-done-color：签到后的灰色
+   --sign-spin-duration：外圈转一圈的时间（当前 1200ms）
+   --sign-fade-duration：图标淡入淡出、切换的时间（当前 360ms） */
+.game-buttons .sign-card {
+    --sign-color: #2f8f5b;
+    --sign-done-color: #9b9a97;
+    --sign-spin-duration: 500ms;
+    --sign-fade-duration: 360ms;
+}
+
+.game-buttons .sign-card .sign-label {
+    transition: color var(--sign-fade-duration) ease;
+}
+
+/* 三个签到图标叠放在一起的容器 */
+.game-buttons .sign-card .sign-icon-stack {
+    position: relative;
+    flex: 0 0 var(--game-icon-size);
+    display: block;
+    width: var(--game-icon-size);
+    height: var(--game-icon-size);
+}
+
+/* 所有图标默认重叠，只有当前该显示的那个会变成 opacity:1 */
+.game-buttons .sign-card .sign-icon-stack svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    transform: scale(0.72);
+    color: var(--sign-color);
+    transition: opacity var(--sign-fade-duration) ease,
+        transform var(--sign-fade-duration) var(--sidebar-motion-ease),
+        color var(--sign-fade-duration) ease;
+}
+
+/* 初始状态：显示绿色 circle-check */
+.game-buttons .sign-card .sign-icon-stack svg.sign-icon--start {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 点击后：初始图标缩一下淡出，切换到绿色 circle-fading-check */
+.game-buttons .sign-card.is-signing .sign-icon-stack svg.sign-icon--start {
+    opacity: 0;
+    transform: scale(0.82) rotate(-18deg);
+}
+
+.game-buttons .sign-card.is-signing .sign-icon-stack svg.sign-icon--spin {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 只有 SVG 里的 .sign-ring 这一圈虚线会旋转 */
+.game-buttons .sign-card .sign-ring {
+    transform-box: view-box;
+    transform-origin: center;
+}
+
+.game-buttons .sign-card.is-signing .sign-ring {
+    animation: sign-ring-spin var(--sign-spin-duration) cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes sign-ring-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 转完一圈后：circle-fading-check 淡出，灰色 circle-check-big 淡入 */
+.game-buttons .sign-card.is-signed .sign-icon-stack svg.sign-icon--start,
+.game-buttons .sign-card.is-signed .sign-icon-stack svg.sign-icon--spin {
+    opacity: 0;
+    transform: scale(0.82);
+}
+
+.game-buttons .sign-card.is-signed .sign-icon-stack svg.sign-icon--done {
+    opacity: 1;
+    transform: scale(1);
+    color: var(--sign-done-color);
+}
+
+.game-buttons .sign-card.is-signed .sign-label {
+    color: var(--sign-done-color);
+}
+
+.game-buttons .sign-card.is-signed {
+    cursor: default;
+}
+
+.game-buttons .sign-card:disabled {
+    opacity: 1;                    /* 不让浏览器把已签到的卡片变半透明 */
+}
+
+/* ===================== 画廊卡片 ===================== */
+.gallery-card{
+    background-color: white;
+    width: 380px;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #f1f0ef;
+    box-shadow: 0 0px 1px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* 悬停状态：颜色加深 */
+.gallery-card:hover {
+    background-color: rgb(246, 245, 245);
+
+}
+
+/* ==========================================
+   按钮样式
+   ========================================== */
+
+/* ===== 按钮 ===== */
+/* 这里是全局 button 样式：所有没有单独覆盖的 <button> 都会用它。
+   如果只想改某一个按钮，不要改这里：
+   给那个按钮加 class，再在对应 CSS 里写 .类名 { ... } 单独覆盖。
+   例如 .topbar-search-submit 只改“搜索”按钮，.topbar-publish-toggle 只改“发布”按钮。 */
+button{
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover{
+    background-color: #0056b3;
+}
+
+button:active{
+    transform: scale(0.97);
+}
+
+
+svg {
+    --icon-stroke: 1.7; /* 默认粗细 */
+
+    width: 25px;
+    height: 25px;
+    display: block;
+    color: #000000;
+    margin: 0 auto 12px;
+
+    stroke-width: var(--icon-stroke);
+}
